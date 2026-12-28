@@ -7,12 +7,12 @@ import org.yearup.repository.CategoryRepository;
 import java.util.List;
 
 @Service
-public class CategoryService
-{
+public class CategoryService {
+
     private final CategoryRepository categoryRepository;
 
-    public CategoryService(CategoryRepository categoryRepository)
-    {
+    public CategoryService(CategoryRepository categoryRepository) {
+
         this.categoryRepository = categoryRepository;
     }
 
@@ -21,26 +21,22 @@ public class CategoryService
         return categoryRepository.findAll();
     }
 
-    public Category getById(int categoryId)
-    {
-        // get category by id
-        return null;
+    public Category getById(int categoryId) {
+
+        return categoryRepository.findById(categoryId).orElse(null);
     }
 
-    public Category create(Category category)
-    {
+    public Category create(Category category) {
         // create a new category
         return null;
     }
 
-    public Category update(int categoryId, Category category)
-    {
+    public Category update(int categoryId, Category category) {
         // update category and return the updated category
         return null;
     }
 
-    public void delete(int categoryId)
-    {
+    public void delete(int categoryId) {
         // delete category
     }
 }
