@@ -16,10 +16,9 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
-    public List<Category> getAllCategories()
-    {
-        // get all categories
-        return null;
+    public List<Category> getAllCategories() {
+
+        return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
