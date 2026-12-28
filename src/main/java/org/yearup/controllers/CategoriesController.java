@@ -14,11 +14,13 @@ import java.util.List;
 @CrossOrigin
 public class CategoriesController {
 
-    private CategoryService categoryService;
-    private ProductService productService;
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
-
-    // create an Autowired constructor to inject the categoryService and productService
+    public CategoriesController(CategoryService categoryService, ProductService productService) {
+        this.categoryService = categoryService;
+        this.productService = productService;
+    }
 
     // add the appropriate annotation for a get action
     public List<Category> getAll()
