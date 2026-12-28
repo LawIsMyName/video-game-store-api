@@ -1,6 +1,8 @@
 package org.yearup.controllers;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
@@ -42,8 +44,6 @@ public class CategoriesController {
 
     }
 
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
     @GetMapping("/{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId) {
 
@@ -52,9 +52,13 @@ public class CategoriesController {
 
     // add annotation to call this method for a POST action
     // add annotation to ensure that only an ADMIN can call this function
+    @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
-        // insert the category and return it with status 201 Created
-        return null;
+
+        Category createdCategory = categoryService.create(category);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdCategory);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
