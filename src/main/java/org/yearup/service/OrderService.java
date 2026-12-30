@@ -9,6 +9,9 @@ import org.yearup.models.ShoppingCart;
 import org.yearup.repository.OrderLineItemRepository;
 import org.yearup.repository.OrderRepository;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Service
 public class OrderService {
 
@@ -34,12 +37,22 @@ public class OrderService {
 
         Profile profile = profileService.getByUserId(userId);
 
-        // Create and save the order
+        Order order = new Order();
+
+        order.setUserId(userId);
+        order.setDate(LocalDateTime.now());
+        order.setAddress(profile.getAddress());
+        order.setCity(profile.getCity());
+        order.setState(profile.getState());
+        order.setZip(profile.getZip());
+        order.setShippingAmount(BigDecimal.ZERO);
+
+        Order savedOrder = orderRepository.save(order);
 
         // Save the order line items
 
         // Clear the shopping cart
 
-        return null;
+        return savedOrder;
     }
 }
