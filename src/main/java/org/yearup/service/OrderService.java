@@ -3,9 +3,7 @@ package org.yearup.service;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.exceptions.EmptyCartException;
-import org.yearup.models.Order;
-import org.yearup.models.Profile;
-import org.yearup.models.ShoppingCart;
+import org.yearup.models.*;
 import org.yearup.repository.OrderLineItemRepository;
 import org.yearup.repository.OrderRepository;
 
@@ -49,9 +47,19 @@ public class OrderService {
 
         Order savedOrder = orderRepository.save(order);
 
-        // Save the order line items
+        for (ShoppingCartItem cartItem : cart.getItems().values()) {
+            OrderLineItem lineItem = new OrderLineItem();
 
-        // Clear the shopping cart
+            lineItem.setOrderId(savedOrder.getOrderId());
+            lineItem.setProductId(cartItem.getProductId());
+            lineItem.setSalesPrice(cartItem.getProduct().getPrice());
+            lineItem.setQuantity(cartItem.getQuantity());
+            lineItem.setDiscount(BigDecimal.ZERO);
+
+            orderLineItemRepository.save(lineItem);
+        }
+
+        shoppingCartService.clearCart(userId);
 
         return savedOrder;
     }
