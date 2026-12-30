@@ -1,6 +1,10 @@
 package org.yearup.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.yearup.exceptions.EmptyCartException;
+import org.yearup.models.Order;
+import org.yearup.models.ShoppingCart;
 import org.yearup.repository.OrderLineItemRepository;
 import org.yearup.repository.OrderRepository;
 
@@ -17,5 +21,24 @@ public class OrderService {
         this.orderLineItemRepository = orderLineItemRepository;
         this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
+    }
+
+    @Transactional
+    public Order checkout(int userId) {
+        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+
+        if (cart.getItems().isEmpty()) {
+            throw new EmptyCartException("Cannot checkout with an empty shopping cart.");
+        }
+
+        // Retrieve the user's profile
+
+        // Create and save the order
+
+        // Save the order line items
+
+        // Clear the shopping cart
+
+        return null;
     }
 }
