@@ -113,6 +113,57 @@ Models represent the application's data, including users, products, categories, 
 
 The security layer handles user authentication, JWT tokens, protected endpoints, and access based on user roles.
 
+## Interesting Code
+
+One of the most interesting parts of this project was creating the checkout functionality. This method brings together the shopping cart, user profile, and order services to complete a purchase.
+
+```java
+@Transactional
+public Order checkout(int userId) {
+    ShoppingCart cart = shoppingCartService.getByUserId(userId);
+
+    if (cart.getItems().isEmpty()) {
+        throw new EmptyCartException("Cannot checkout with an empty shopping cart.");
+    }
+
+    Profile profile = profileService.getByUserId(userId);
+
+    Order order = new Order();
+
+    order.setUserId(userId);
+    order.setDate(LocalDateTime.now());
+    order.setAddress(profile.getAddress());
+    order.setCity(profile.getCity());
+    order.setState(profile.getState());
+    order.setZip(profile.getZip());
+    order.setShippingAmount(BigDecimal.ZERO);
+
+    Order savedOrder = orderRepository.save(order);
+
+    for (ShoppingCartItem cartItem : cart.getItems().values()) {
+        OrderLineItem lineItem = new OrderLineItem();
+
+        lineItem.setOrderId(savedOrder.getOrderId());
+        lineItem.setProductId(cartItem.getProductId());
+        lineItem.setSalesPrice(cartItem.getProduct().getPrice());
+        lineItem.setQuantity(cartItem.getQuantity());
+        lineItem.setDiscount(BigDecimal.ZERO);
+
+        orderLineItemRepository.save(lineItem);
+    }
+
+    shoppingCartService.clearCart(userId);
+
+    return savedOrder;
+}
+```
+
+What I found interesting about this method was how everything came together. Instead of having the user provide all their information again, the application retrieves their existing profile and shopping cart to create an order.
+
+The use of `@Transactional` was especially interesting because it allows the database operations to work together as a single transaction. If an error causes the transaction to roll back, it prevents incomplete orders from being saved.
+
+This part of the project helped me better understand how services communicate with each other, how database relationships work, and why maintaining data consistency is important in backend development.
+
 ## Testing
 ![img.png](img.png)
 
