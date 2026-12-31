@@ -165,7 +165,7 @@ The use of `@Transactional` was especially interesting because it allows the dat
 This part of the project helped me better understand how services communicate with each other, how database relationships work, and why maintaining data consistency is important in backend development.
 
 ## Testing
-![img.png](img.png)
+![img.png](Images/img.png)
 
 I used Insomnia to test the API endpoints throughout the development process. My testing process focused on verifying response status codes, authentication, database changes, and the functionality of each feature.
 
